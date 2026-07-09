@@ -1,10 +1,14 @@
 import { Db, MongoClient, ObjectId, type WithId } from "mongodb";
 import type { Product } from "@/types";
 
-const uri = process.env.DATABASE_URL ?? "";
+function getUri() {
+  const uri = process.env.DATABASE_URL;
 
-if (!uri) {
-  throw new Error("DATABASE_URL is required");
+  if (!uri) {
+    throw new Error("DATABASE_URL is required");
+  }
+
+  return uri;
 }
 
 export type ProductDocument = {
@@ -31,7 +35,7 @@ export async function getDb() {
     return db;
   }
 
-  client = new MongoClient(uri);
+  client = new MongoClient(getUri());
   await client.connect();
   db = client.db();
   await ensureIndexes(db);
