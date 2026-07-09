@@ -271,7 +271,8 @@ export default function ProductDashboard() {
                   </label>
                   <label className="field">
                     <span>Description</span>
-                    <input
+                    <textarea
+                      rows={4}
                       value={form.description}
                       onChange={(event) => setForm({ ...form, description: event.target.value })}
                       placeholder="Optional short description"
